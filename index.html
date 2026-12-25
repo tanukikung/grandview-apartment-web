@@ -1022,25 +1022,59 @@
     @media (min-width: 900px) {
       .loc-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
     }
+    .loc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+      background: rgba(17, 24, 20, 0.05);
+      padding: 4px;
+      border: 1px solid var(--rule);
+      width: fit-content;
+    }
+    .loc-tab {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+    .loc-tab.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+    }
+    .loc-pane { display: none; }
+    .loc-pane.active { display: block; }
     .dist-list {
-      margin-top: 24px;
+      margin-top: 14px;
       border-top: 1px solid var(--rule-strong);
     }
     .dist-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 16px 0;
+      gap: 14px;
+      padding: 13px 0;
       border-bottom: 1px solid var(--rule);
-      font-size: 14.5px;
+      font-size: 14px;
       transition: padding-left 0.25s var(--ease-out);
     }
     .dist-row:hover { padding-left: 6px; }
+    .dist-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
     .dist-row strong {
       color: var(--brass);
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      text-align: right;
     }
 
     .viewing-card {
@@ -1490,10 +1524,81 @@
             เลขที่ 798 ถนนประชาอุทิศ แขวงสามเสนนอก เขตห้วยขวาง กรุงเทพมหานคร
           </p>
 
-          <div class="dist-list">
-            <div class="dist-row"><span>สี่แยกเหม่งจ๋าย · ป้ายรถเมล์</span><strong>50 เมตร</strong></div>
-            <div class="dist-row"><span>7-Eleven · Makro · ร้านสะดวกซื้อ</span><strong>150 เมตร</strong></div>
-            <div class="dist-row"><span>MRT ห้วยขวาง · ศูนย์วัฒนธรรมฯ</span><strong>5–10 นาที</strong></div>
+          <div class="loc-tabs" id="loc-tabs" role="tablist">
+            <button type="button" class="loc-tab active" data-loc="malls">ห้าง &amp; ของกิน</button>
+            <button type="button" class="loc-tab" data-loc="mrt">รถไฟฟ้า MRT</button>
+            <button type="button" class="loc-tab" data-loc="bus">ป้ายรถเมล์ &amp; สายรถ</button>
+          </div>
+
+          <div class="loc-pane active" id="loc-malls">
+            <div class="dist-list">
+              <div class="dist-row">
+                <div>7-Eleven · Makro Food · ปั๊ม PTT / Amazon<span class="dist-sub">เดินจากหน้าตึกได้สะดวก</span></div>
+                <strong>150 ม. (2 นาที)</strong>
+              </div>
+              <div class="dist-row">
+                <div>ตลาดห้วยขวาง<span class="dist-sub">แหล่งของกินและตลาดกลางคืน</span></div>
+                <strong>1.4 กม. (5 นาที)</strong>
+              </div>
+              <div class="dist-row">
+                <div>เดอะสตรีท รัชดา · บิ๊กซี รัชดา · เอสพลานาด<span class="dist-sub">ถนนรัชดาภิเษก</span></div>
+                <strong>2.4–2.8 กม.</strong>
+              </div>
+              <div class="dist-row">
+                <div>เซ็นทรัล พระราม 9 · ฟอร์จูนทาวน์<span class="dist-sub">แยกพระราม 9</span></div>
+                <strong>3.6 กม.</strong>
+              </div>
+              <div class="dist-row">
+                <div>เซ็นทรัล อีสต์วิลล์ · คริสตัล พาร์ค<span class="dist-sub">เลียบทางด่วนรามอินทรา</span></div>
+                <strong>3.8 กม.</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="loc-pane" id="loc-mrt">
+            <div class="dist-list">
+              <div class="dist-row">
+                <div>MRT ห้วยขวาง (สายสีน้ำเงิน)<span class="dist-sub">ต่อวินมอเตอร์ไซค์หรือสองแถวสาย 1062 ได้เลย</span></div>
+                <strong>1.4 กม. (5 นาที)</strong>
+              </div>
+              <div class="dist-row">
+                <div>MRT ศูนย์วัฒนธรรมแห่งประเทศไทย<span class="dist-sub">จุดเชื่อมต่อสายสีส้ม · ใกล้เอสพลานาด</span></div>
+                <strong>2.2 กม. (7 นาที)</strong>
+              </div>
+              <div class="dist-row">
+                <div>MRT พระราม 9<span class="dist-sub">หน้าเซ็นทรัล พระราม 9 &amp; อาคารจีทาวเวอร์</span></div>
+                <strong>3.6 กม. (10 นาที)</strong>
+              </div>
+              <div class="dist-row">
+                <div>MRT ลาดพร้าว<span class="dist-sub">เชื่อมต่อรถไฟฟ้าสายสีเหลือง</span></div>
+                <strong>4.5 กม. (12 นาที)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="loc-pane" id="loc-bus">
+            <div class="dist-list">
+              <div class="dist-row">
+                <div>ป้ายรถเมล์ &amp; วินมอเตอร์ไซค์ สี่แยกเหม่งจ๋าย<span class="dist-sub">ห่างจากหน้าตึกเพียงไม่กี่ก้าว</span></div>
+                <strong>เดิน 50–100 ม.</strong>
+              </div>
+              <div class="dist-row">
+                <div>รถเมล์สาย 36ก (2-41)<span class="dist-sub">ไปอนุสาวรีย์ชัยฯ · ห้วยขวาง · ทาวน์อินทาวน์ · นวมินทร์ · สวนสยาม</span></div>
+                <strong>ผ่านแยกเหม่งจ๋าย</strong>
+              </div>
+              <div class="dist-row">
+                <div>รถสองแถวสาย 1062<span class="dist-sub">วิ่งตรง ตลาดห้วยขวาง · MRT ห้วยขวาง · ทาวน์อินทาวน์ · รามคำแหง 39</span></div>
+                <strong>ผ่านหน้าซอย</strong>
+              </div>
+              <div class="dist-row">
+                <div>รถเมล์สาย 73 (2-45)<span class="dist-sub">ไปพระราม 9 · เยาวราช · สะพานพุทธ · ลาดพร้าว 101 · บึงกุ่ม</span></div>
+                <strong>ใกล้แยกเหม่งจ๋าย</strong>
+              </div>
+              <div class="dist-row">
+                <div>รถเมล์สาย 122 (2-48)<span class="dist-sub">ไปจตุจักร (หมอชิต 2) · ลาดพร้าว · ทาวน์อินทาวน์ · แฮปปี้แลนด์</span></div>
+                <strong>ผ่านแยกเหม่งจ๋าย</strong>
+              </div>
+            </div>
           </div>
 
           <div style="margin-top:22px;border:1px solid var(--rule);background:var(--porcelain);overflow:hidden;">
@@ -1903,7 +2008,19 @@
       });
       updateCalc();
 
-      // 8. Copy Phone Toast
+      // 8. Location Info Tabs (Malls / MRT / Bus)
+      document.querySelectorAll('#loc-tabs .loc-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#loc-tabs .loc-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const id = 'loc-' + tab.dataset.loc;
+          document.querySelectorAll('.loc-pane').forEach((p) => {
+            p.classList.toggle('active', p.id === id);
+          });
+        });
+      });
+
+      // 9. Copy Phone Toast
       const toast = document.getElementById('toast');
       let tmr;
       document.querySelectorAll('[data-copy]').forEach((btn) => {
