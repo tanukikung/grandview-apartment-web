@@ -1081,6 +1081,27 @@
       margin-left: 4px;
     }
 
+    /* Compact Single-Screen Calculator on Mobile */
+    @media (max-width: 899px) {
+      #utilities.sec { padding: 40px 0 48px; }
+      #utilities .sec-title { font-size: 21px; line-height: 1.25; }
+      #utilities .sec-desc { display: none; }
+      .util-grid { gap: 18px; }
+      .u-tabs { margin-top: 12px; padding-bottom: 8px; gap: 10px 18px; }
+      .u-tab { font-size: 13px; padding-bottom: 4px; }
+      .u-slider-head { margin: 12px 0 6px; font-size: 13px; }
+      .u-num-wrap { padding: 2px 8px; }
+      .u-num-input { width: 52px; font-size: 17px; }
+      .ledger { padding: 16px 16px; }
+      .bar-group { gap: 9px; margin-bottom: 12px; }
+      .bar-head { font-size: 12.5px; margin-bottom: 4px; }
+      .bar-track { height: 7px; }
+      .ledger-row { padding: 8px 0; font-size: 12.5px; }
+      .ledger-row strong { font-size: 15.5px; }
+      .save-banner { margin-top: 8px; padding: 12px 14px; }
+      .save-big { font-size: 24px; }
+    }
+
     /* ACT 4: LOCATION & PRIVATE VIEWING */
     .loc-grid {
       display: grid;
@@ -1159,8 +1180,9 @@
     .viewing-card {
       background: var(--porcelain);
       border: 1px solid var(--rule);
-      padding: clamp(28px, 3.8vw, 42px);
+      padding: clamp(24px, 3.8vw, 42px);
       box-shadow: 0 24px 52px -32px rgba(17, 24, 20, 0.22);
+      scroll-margin-top: 84px;
     }
     .phone-row {
       display: flex;
@@ -1313,7 +1335,7 @@
         <a href="tel:+66942083087" class="nav-call">094-208-3087</a>
         <a href="tel:+66859426149" class="nav-call">085-942-6149</a>
       </div>
-      <a href="#location" class="nav-mobile-cta">ติดต่อ / นัดชม</a>
+      <a href="#contact" class="nav-mobile-cta">ติดต่อ / นัดชม</a>
     </div>
   </header>
 
@@ -1349,7 +1371,7 @@
               </p>
             </span>
             <div class="hero-cta-row">
-              <a href="#location" class="btn btn-light">
+              <a href="#contact" class="btn btn-light">
                 <span>โทรนัดชมห้องจริง</span>
                 <span class="btn-arrow">→</span>
               </a>
@@ -1715,7 +1737,7 @@
           </div>
         </div>
 
-        <div class="viewing-card">
+        <div class="viewing-card" id="contact">
           <div class="eyebrow">ติดต่อสอบถาม &amp; นัดชมห้องจริง</div>
           <h3 style="margin:0 0 12px;font-size:22px;font-weight:600;color:var(--obsidian);">โทรสอบถามห้องว่างได้โดยตรง</h3>
 
