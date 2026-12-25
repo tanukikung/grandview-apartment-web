@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>แกรนด์วิว อพาร์ทเมนท์ | สี่แยกเหม่งจ๋าย</title>
   <link rel="icon" type="image/png" href="images/logo.png" />
-  <meta name="description" content="แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย ถ.ประชาอุทิศ ห้วยขวาง ห้องใหญ่ 25 ตร.ม. เริ่มต้น 3,500 บาท/เดือน ค่าไฟ 4.88 บ. ค่าน้ำ 15.56 บ. ไม่มีค่าส่วนกลาง โทร 094-208-3087, 085-942-6149" />
+  <meta name="description" content="แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย ถ.ประชาอุทิศ ห้วยขวาง ห้องใหญ่ 25 ตร.ม. เริ่มต้น 3,500 บาท/เดือน ค่าไฟ 4.88 บ. ค่าน้ำ 15.56 บ. ไม่มีค่าส่วนกลาง โทร 094-208-3087" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -1140,21 +1140,20 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 75;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: block;
       background: var(--obsidian);
       border-top: 1px solid rgba(212, 188, 145, 0.3);
     }
     @media (min-width: 820px) { .mobile-bar { display: none; } }
     .mobile-bar a {
+      display: block;
       text-align: center;
-      padding: 15px 8px;
+      padding: 15px 12px;
       font-size: 15px;
       font-weight: 500;
       color: #FFFFFF;
       font-variant-numeric: tabular-nums;
     }
-    .mobile-bar a:first-child { border-right: 1px solid var(--rule-light); }
 
     /* Lightbox */
     .lightbox {
@@ -1627,19 +1626,11 @@
           <div class="eyebrow">ติดต่อสอบถาม &amp; นัดชมห้องจริง</div>
           <h3 style="margin:0 0 12px;font-size:22px;font-weight:600;color:var(--obsidian);">โทรสอบถามห้องว่างได้โดยตรง</h3>
 
-          <div class="phone-row">
+          <div class="phone-row" style="border-bottom:none;">
             <a href="tel:+66942083087" class="phone-num">094-208-3087</a>
             <div class="phone-actions">
               <button type="button" class="copy-link" data-copy="094-208-3087">คัดลอก</button>
               <a href="tel:+66942083087" class="btn btn-dark" style="padding:9px 18px;font-size:13px;">โทรออก</a>
-            </div>
-          </div>
-
-          <div class="phone-row" style="border-bottom:none;">
-            <a href="tel:+66859426149" class="phone-num">085-942-6149</a>
-            <div class="phone-actions">
-              <button type="button" class="copy-link" data-copy="085-942-6149">คัดลอก</button>
-              <a href="tel:+66859426149" class="btn btn-dark" style="padding:9px 18px;font-size:13px;">โทรออก</a>
             </div>
           </div>
 
@@ -1660,15 +1651,14 @@
         <span>แกรนด์วิว อพาร์ทเมนท์ · 798 ถ.ประชาอุทิศ สี่แยกเหม่งจ๋าย กรุงเทพฯ</span>
       </div>
       <span class="tnum" style="color:var(--obsidian);font-weight:500;">
-        <a href="tel:+66942083087">094-208-3087</a> · <a href="tel:+66859426149">085-942-6149</a>
+        โทร <a href="tel:+66942083087">094-208-3087</a>
       </span>
     </div>
   </footer>
 
   <!-- Mobile Bottom Bar -->
   <div class="mobile-bar">
-    <a href="tel:+66942083087">094-208-3087</a>
-    <a href="tel:+66859426149">085-942-6149</a>
+    <a href="tel:+66942083087">โทรสอบถามห้องว่าง · 094-208-3087</a>
   </div>
 
   <!-- Lightbox with Prev / Next -->
@@ -1695,7 +1685,6 @@
       // 0. Apply centralized config from config.js (so editing phone/rates in 1 file updates everything)
       const CFG = Object.assign({
         phone1: '094-208-3087',
-        phone2: '085-942-6149',
         rentEmpty: 3500,
         rentFurn: 4800,
         elecRate: 4.88,
@@ -1709,17 +1698,12 @@
         return 'tel:' + digits;
       }
 
-      // Sync phone1 & phone2 everywhere automatically
+      // Sync phone1 everywhere automatically
       document.querySelectorAll('a[href="tel:+66942083087"]').forEach((a) => {
         a.href = toTelHref(CFG.phone1);
         if (a.textContent.includes('094-208-3087')) a.textContent = a.textContent.replace('094-208-3087', CFG.phone1);
       });
-      document.querySelectorAll('a[href="tel:+66859426149"]').forEach((a) => {
-        a.href = toTelHref(CFG.phone2);
-        if (a.textContent.includes('085-942-6149')) a.textContent = a.textContent.replace('085-942-6149', CFG.phone2);
-      });
       document.querySelectorAll('[data-copy="094-208-3087"]').forEach((b) => { b.dataset.copy = CFG.phone1; });
-      document.querySelectorAll('[data-copy="085-942-6149"]').forEach((b) => { b.dataset.copy = CFG.phone2; });
       if (CFG.mapSearchUrl) {
         const ms = document.querySelector('a[href*="google.com/maps/search"]');
         if (ms) ms.href = CFG.mapSearchUrl;
