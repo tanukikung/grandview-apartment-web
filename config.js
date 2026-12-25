@@ -4,6 +4,7 @@
 window.GRANDVIEW_CONFIG = {
   // เบอร์โทรติดต่อ (แก้ตรงนี้ เปลี่ยนอัตโนมัติทุกปุ่ม ทั้งบนหัวเว็บ ล่างเว็บ และมือถือ)
   phone1: '094-208-3087',
+  phone2: '085-942-6149',
 
   // อัตราค่าเช่า (บาท/เดือน)
   rentEmpty: 3500,
@@ -13,6 +14,7 @@ window.GRANDVIEW_CONFIG = {
   elecRate: 4.88,
   otherElecRate: 8,
   waterRate: 15.56,
+  otherWaterRate: 20,
 
   // ลิงก์ Google Maps (เปลี่ยนเป็นลิงก์ปักหมุด maps.app.goo.gl/... ได้เลยถ้ามี)
   mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query=%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B8%A7%E0%B8%B4%E0%B8%A7+%E0%B8%AD%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B9%80%E0%B8%A1%E0%B8%99%E0%B8%97%E0%B9%8C+798+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B4%E0%B8%A8+%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%A2%E0%B8%81%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%87%E0%B8%88%E0%B9%8B%E0%B8%B2%E0%B8%A2+%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%82%E0%B8%A7%E0%B8%B2%E0%B8%87+%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3',
