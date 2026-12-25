@@ -881,23 +881,46 @@
     .u-slider-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin: 26px 0 14px;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 12px;
       font-size: 14.5px;
       color: rgba(255,255,255,0.92);
     }
-    .u-slider-val {
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--brass-light);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
+    .u-num-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 188, 145, 0.35);
+      padding: 4px 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .u-slider-val small {
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.65);
-      margin-left: 5px;
+    .u-num-wrap:focus-within {
+      border-color: var(--brass-light);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .u-num-input {
+      width: 64px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--brass-light);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .u-num-input::-webkit-outer-spin-button,
+    .u-num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .u-num-unit {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.7);
     }
     input[type="range"].brass-range {
       -webkit-appearance: none;
@@ -1393,29 +1416,41 @@
           </p>
 
           <div class="u-tabs" id="u-tabs">
-            <button type="button" class="u-tab" data-rent="3500">ห้องเปล่า (3,500 บาท/ด.)</button>
-            <button type="button" class="u-tab active" data-rent="4800">ห้องแอร์ + เฟอร์ฯ (4,800 บาท/ด.)</button>
+            <button type="button" class="u-tab" data-rent-type="empty" data-rent="3500">ห้องเปล่า (3,500 บาท/ด.)</button>
+            <button type="button" class="u-tab active" data-rent-type="furn" data-rent="4800">ห้องแอร์ + เฟอร์ฯ (4,800 บาท/ด.)</button>
           </div>
 
           <div class="u-slider-head">
-            <label for="u-elec">ปริมาณการใช้ไฟฟ้าต่อเดือน</label>
-            <span class="u-slider-val" id="u-elec-lbl">200<small>หน่วย</small></span>
+            <label for="u-elec-num">ปริมาณการใช้ไฟฟ้าต่อเดือน</label>
+            <div class="u-num-wrap">
+              <input id="u-elec-num" type="number" class="u-num-input" min="0" max="2000" step="1" value="200" aria-label="กรอกจำนวนหน่วยไฟ" />
+              <span class="u-num-unit">หน่วย</span>
+            </div>
           </div>
-          <input id="u-elec" type="range" class="brass-range" min="50" max="400" step="10" value="200" />
+          <input id="u-elec" type="range" class="brass-range" min="0" max="500" step="10" value="200" aria-label="เลื่อนจำนวนหน่วยไฟ" />
+
+          <div class="u-slider-head">
+            <label for="u-water-num">ปริมาณการใช้น้ำประปาต่อเดือน</label>
+            <div class="u-num-wrap">
+              <input id="u-water-num" type="number" class="u-num-input" min="0" max="200" step="1" value="6" aria-label="กรอกจำนวนหน่วยน้ำ" />
+              <span class="u-num-unit">หน่วย</span>
+            </div>
+          </div>
+          <input id="u-water" type="range" class="brass-range" min="0" max="30" step="1" value="6" aria-label="เลื่อนจำนวนหน่วยน้ำ" />
         </div>
 
         <div class="ledger">
           <div class="bar-group">
             <div>
               <div class="bar-head">
-                <span style="color:var(--ink-soft);">อพาร์ทเมนท์ทั่วไป (เรท 8 บาท/หน่วย)</span>
+                <span style="color:var(--ink-soft);">อพาร์ทเมนท์ทั่วไป (เรท <span id="lbl-other-rate">8</span> บาท/หน่วย)</span>
                 <strong class="tnum" id="b-other">1,600 บาท</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-other" style="width:100%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span style="color:var(--obsidian);font-weight:500;">แกรนด์วิว อพาร์ทเมนท์ (เรท 4.88 บาท/หน่วย)</span>
+                <span style="color:var(--obsidian);font-weight:500;">แกรนด์วิว อพาร์ทเมนท์ (เรท <span id="lbl-elec-rate">4.88</span> บาท/หน่วย)</span>
                 <strong class="tnum" style="color:var(--obsidian);" id="b-gv">976 บาท</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-gv" id="b-gv-fill" style="width:61%;"></div></div>
@@ -1423,7 +1458,12 @@
           </div>
 
           <div class="ledger-row">
-            <span>ประมาณการจ่ายรวมต่อเดือน (ค่าเช่า + ค่าไฟ + ค่าน้ำ 6 หน่วย)</span>
+            <span>ค่าน้ำประปา (<span id="lbl-water-units">6</span> หน่วย × <span id="lbl-water-rate">15.56</span> บาท/หน่วย)</span>
+            <strong id="b-water">93 บาท</strong>
+          </div>
+
+          <div class="ledger-row">
+            <span>ประมาณการจ่ายรวมต่อเดือน (ค่าเช่า + ค่าไฟ + ค่าน้ำ · ไม่มีค่าส่วนกลาง)</span>
             <strong id="b-total">5,869 บาท/ด.</strong>
           </div>
 
@@ -1544,8 +1584,46 @@
 
   <div class="toast" id="toast">คัดลอกเบอร์โทรแล้ว</div>
 
+  <script src="config.js"></script>
   <script>
     (function () {
+      // 0. Apply centralized config from config.js (so editing phone/rates in 1 file updates everything)
+      const CFG = Object.assign({
+        phone1: '094-208-3087',
+        phone2: '085-942-6149',
+        rentEmpty: 3500,
+        rentFurn: 4800,
+        elecRate: 4.88,
+        otherElecRate: 8,
+        waterRate: 15.56
+      }, window.GRANDVIEW_CONFIG || {});
+
+      function toTelHref(displayPhone) {
+        const digits = String(displayPhone).replace(/\D/g, '');
+        if (digits.startsWith('0')) return 'tel:+66' + digits.slice(1);
+        return 'tel:' + digits;
+      }
+
+      // Sync phone1 & phone2 everywhere automatically
+      document.querySelectorAll('a[href="tel:+66942083087"]').forEach((a) => {
+        a.href = toTelHref(CFG.phone1);
+        if (a.textContent.includes('094-208-3087')) a.textContent = a.textContent.replace('094-208-3087', CFG.phone1);
+      });
+      document.querySelectorAll('a[href="tel:+66859426149"]').forEach((a) => {
+        a.href = toTelHref(CFG.phone2);
+        if (a.textContent.includes('085-942-6149')) a.textContent = a.textContent.replace('085-942-6149', CFG.phone2);
+      });
+      document.querySelectorAll('[data-copy="094-208-3087"]').forEach((b) => { b.dataset.copy = CFG.phone1; });
+      document.querySelectorAll('[data-copy="085-942-6149"]').forEach((b) => { b.dataset.copy = CFG.phone2; });
+      if (CFG.mapSearchUrl) {
+        const ms = document.querySelector('a[href*="google.com/maps/search"]');
+        if (ms) ms.href = CFG.mapSearchUrl;
+      }
+      if (CFG.mapDirUrl) {
+        const md = document.querySelector('a[href*="google.com/maps/dir"]');
+        if (md) md.href = CFG.mapDirUrl;
+      }
+
       // 1. Silky preloader curtain reveal
       window.addEventListener('load', () => {
         setTimeout(() => {
@@ -1741,27 +1819,60 @@
         if (e.key === 'ArrowRight') renderLB(lbIdx + 1);
       });
 
-      // 7. Utility Calculator
-      let rent = 4800;
+      // 7. Utility Calculator (Electricity + Water sliders & direct numeric inputs)
+      let rent = CFG.rentFurn;
       const eSlider = document.getElementById('u-elec');
+      const eInput  = document.getElementById('u-elec-num');
+      const wSlider = document.getElementById('u-water');
+      const wInput  = document.getElementById('u-water-num');
+
+      document.getElementById('lbl-other-rate').textContent = CFG.otherElecRate;
+      document.getElementById('lbl-elec-rate').textContent = CFG.elecRate.toFixed(2);
+      document.getElementById('lbl-water-rate').textContent = CFG.waterRate.toFixed(2);
+
       function updateCalc() {
-        const u = Number(eSlider.value);
-        document.getElementById('u-elec-lbl').innerHTML = u + '<small>หน่วย</small>';
-        const otherE = Math.round(u * 8);
-        const gvE = Math.round(u * 4.88);
-        const water = Math.round(6 * 15.56);
-        const saveMo = otherE - gvE;
+        const eU = Math.max(0, Number(eInput.value) || 0);
+        const wU = Math.max(0, Number(wInput.value) || 0);
+
+        const otherE = Math.round(eU * CFG.otherElecRate);
+        const gvE    = Math.round(eU * CFG.elecRate);
+        const water  = Math.round(wU * CFG.waterRate);
+        const saveMo = Math.max(0, otherE - gvE);
         const saveYr = saveMo * 12;
-        const total = rent + gvE + water;
+        const total  = rent + gvE + water;
 
         document.getElementById('b-other').textContent = otherE.toLocaleString('th-TH') + ' บาท';
         document.getElementById('b-gv').textContent = gvE.toLocaleString('th-TH') + ' บาท';
-        document.getElementById('b-gv-fill').style.width = Math.round((gvE / otherE) * 100) + '%';
+        document.getElementById('b-gv-fill').style.width = otherE > 0 ? Math.min(100, Math.round((gvE / otherE) * 100)) + '%' : '0%';
+        document.getElementById('lbl-water-units').textContent = wU.toLocaleString('th-TH');
+        document.getElementById('b-water').textContent = water.toLocaleString('th-TH') + ' บาท';
         document.getElementById('b-total').textContent = total.toLocaleString('th-TH') + ' บาท/ด.';
         document.getElementById('b-save').innerHTML = saveMo.toLocaleString('th-TH') + '<small>บาท/เดือน</small>';
         document.getElementById('b-year').textContent = 'หรือ ' + saveYr.toLocaleString('th-TH') + ' บาท/ปี';
       }
+
+      eSlider.addEventListener('input', () => { eInput.value = eSlider.value; updateCalc(); });
+      eInput.addEventListener('input', () => {
+        const v = Math.max(0, Number(eInput.value) || 0);
+        eSlider.value = Math.min(Number(eSlider.max), v);
+        updateCalc();
+      });
+
+      wSlider.addEventListener('input', () => { wInput.value = wSlider.value; updateCalc(); });
+      wInput.addEventListener('input', () => {
+        const v = Math.max(0, Number(wInput.value) || 0);
+        wSlider.value = Math.min(Number(wSlider.max), v);
+        updateCalc();
+      });
+
       document.querySelectorAll('#u-tabs .u-tab').forEach((btn) => {
+        if (btn.dataset.rentType === 'empty') {
+          btn.dataset.rent = CFG.rentEmpty;
+          btn.textContent = 'ห้องเปล่า (' + CFG.rentEmpty.toLocaleString('th-TH') + ' บาท/ด.)';
+        } else if (btn.dataset.rentType === 'furn') {
+          btn.dataset.rent = CFG.rentFurn;
+          btn.textContent = 'ห้องแอร์ + เฟอร์ฯ (' + CFG.rentFurn.toLocaleString('th-TH') + ' บาท/ด.)';
+        }
         btn.addEventListener('click', () => {
           document.querySelectorAll('#u-tabs .u-tab').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
@@ -1769,7 +1880,6 @@
           updateCalc();
         });
       });
-      eSlider.addEventListener('input', updateCalc);
       updateCalc();
 
       // 8. Copy Phone Toast
