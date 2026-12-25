@@ -1592,35 +1592,27 @@
           <div class="bar-group">
             <div>
               <div class="bar-head">
-                <span style="color:var(--ink-soft);">ยอดรวมอพาร์ทเมนท์ทั่วไป (ไฟ <span id="lbl-other-rate">8</span> · น้ำ <span id="lbl-other-water-rate">20</span> บ.)</span>
+                <span style="color:var(--ink-soft);">ค่าใช้จ่ายรวมอพาร์ทเมนท์ทั่วไป (ไฟ <span id="lbl-other-rate">8</span> · น้ำ <span id="lbl-other-water-rate">20</span> บ.)</span>
                 <strong class="tnum" id="b-other-total">6,520 บาท/ด.</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-other" id="b-other-fill" style="width:68%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span style="color:var(--obsidian);font-weight:600;">ยอดรวมแกรนด์วิว (ไฟ <span id="lbl-elec-rate">4.88</span> · น้ำ <span id="lbl-water-rate">15.56</span> บ.)</span>
+                <span style="color:var(--obsidian);font-weight:600;">ค่าใช้จ่ายรวมแกรนด์วิว (ไฟ <span id="lbl-elec-rate">4.88</span> · น้ำ <span id="lbl-water-rate">15.56</span> บ.)</span>
                 <strong class="tnum" style="color:var(--obsidian);" id="b-total">5,869 บาท/ด.</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-gv" id="b-gv-fill" style="width:61%;"></div></div>
             </div>
-            <div>
-              <div class="bar-head">
-                <span style="color:var(--ink-soft);">เฉพาะค่าน้ำแกรนด์วิว (<span id="lbl-water-units">6</span> หน่วย) · เทียบทั่วไป <span id="b-other-water">120</span> บ.</span>
-                <strong class="tnum" id="b-water">93 บาท</strong>
-              </div>
-              <div class="bar-track"><div class="bar-fill bar-water" id="b-water-fill" style="width:20%;"></div></div>
-            </div>
           </div>
 
           <div class="ledger-row">
-            <span>เฉพาะค่าไฟแกรนด์วิว (<span id="lbl-elec-units">200</span> หน่วย) · เทียบทั่วไป <span id="b-other-elec">1,600</span> บ.</span>
-            <strong id="b-gv-elec">976 บาท</strong>
+            <span>รายละเอียดแกรนด์วิว: ค่าไฟ <strong id="b-gv-elec" style="font-size:inherit;">976</strong> บ. · ค่าน้ำ <strong id="b-water" style="font-size:inherit;">93</strong> บ. · ส่วนกลาง 0 บ.</span>
           </div>
 
           <div class="save-banner">
             <div>
-              <div style="font-size:13px;color:var(--ink-soft);">ประหยัดรวม (ค่าไฟ + ค่าน้ำ) กว่าอพาร์ทเมนท์ทั่วไป</div>
+              <div style="font-size:13px;color:var(--ink-soft);">ประหยัดค่าใช้จ่ายรวมกว่าอพาร์ทเมนท์ทั่วไป</div>
               <div style="font-size:14.5px;font-weight:500;color:var(--obsidian);" id="b-year">หรือ 7,812 บาท/ปี</div>
             </div>
             <div class="save-big" id="b-save">651<small>บาท/เดือน</small></div>
@@ -2073,21 +2065,13 @@
           otherTotal,
           1
         );
-        const maxWaterScale = Math.max(Number(wSlider.max) * CFG.waterRate, gvW, 1);
-
         document.getElementById('b-other-total').textContent = otherTotal.toLocaleString('th-TH') + ' บาท/ด.';
         document.getElementById('b-total').textContent = gvTotal.toLocaleString('th-TH') + ' บาท/ด.';
         document.getElementById('b-other-fill').style.width = Math.min(100, (otherTotal / maxTotalScale) * 100).toFixed(1) + '%';
         document.getElementById('b-gv-fill').style.width = Math.min(100, (gvTotal / maxTotalScale) * 100).toFixed(1) + '%';
 
-        document.getElementById('lbl-water-units').textContent = wU.toLocaleString('th-TH');
-        document.getElementById('b-other-water').textContent = otherW.toLocaleString('th-TH');
-        document.getElementById('b-water').textContent = gvW.toLocaleString('th-TH') + ' บาท';
-        document.getElementById('b-water-fill').style.width = Math.min(100, (gvW / maxWaterScale) * 100).toFixed(1) + '%';
-
-        document.getElementById('lbl-elec-units').textContent = eU.toLocaleString('th-TH');
-        document.getElementById('b-other-elec').textContent = otherE.toLocaleString('th-TH');
-        document.getElementById('b-gv-elec').textContent = gvE.toLocaleString('th-TH') + ' บาท';
+        document.getElementById('b-gv-elec').textContent = gvE.toLocaleString('th-TH');
+        document.getElementById('b-water').textContent = gvW.toLocaleString('th-TH');
 
         document.getElementById('b-save').innerHTML = saveMo.toLocaleString('th-TH') + '<small>บาท/เดือน</small>';
         document.getElementById('b-year').textContent = 'หรือ ' + saveYr.toLocaleString('th-TH') + ' บาท/ปี';
