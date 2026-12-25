@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GRANDVIEW — แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย</title>
+  <title>แกรนด์วิว อพาร์ทเมนท์ | สี่แยกเหม่งจ๋าย</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <meta name="description" content="แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย ถ.ประชาอุทิศ ห้วยขวาง ห้องใหญ่ 25 ตร.ม. เริ่มต้น 3,500 บาท/เดือน ค่าไฟ 4.88 บ. ค่าน้ำ 15.56 บ. ไม่มีค่าส่วนกลาง โทร 094-208-3087, 085-942-6149" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,7 +78,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: var(--obsidian);
+      background: #FAF5EB;
       display: grid;
       place-items: center;
       pointer-events: none;
@@ -89,20 +90,19 @@
     }
     .preloader-mark {
       text-align: center;
-      color: var(--alabaster);
+      padding: 24px;
     }
-    .preloader-brand {
-      font-family: var(--font-brand);
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 500;
-      letter-spacing: 0.34em;
-      display: block;
+    .preloader-logo {
+      width: min(260px, 68vw);
+      height: auto;
+      margin: 0 auto;
+      mix-blend-mode: multiply;
       animation: preFade 0.65s var(--ease-out) both;
     }
     .preloader-line {
-      width: 48px;
+      width: 56px;
       height: 1px;
-      background: var(--brass-light);
+      background: var(--brass);
       margin: 14px auto 0;
       transform-origin: center;
       animation: preLine 0.65s var(--ease-out) both;
@@ -228,32 +228,34 @@
       align-items: center;
       gap: 12px;
     }
-    .brand-monogram {
-      width: 34px;
-      height: 34px;
-      border: 1px solid currentColor;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-brand);
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
+    .brand-logo-wrap {
+      background: rgba(250, 245, 235, 0.96);
+      padding: 4px 12px;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.35s ease, padding 0.35s ease;
     }
-    .brand-text { line-height: 1.1; }
-    .brand-en {
-      font-family: var(--font-brand);
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
+    .header.scrolled .brand-logo-wrap {
+      background: transparent;
+      padding: 0;
+    }
+    .brand-logo {
+      height: 40px;
+      width: auto;
       display: block;
+      mix-blend-mode: multiply;
     }
-    .brand-th {
-      font-size: 11px;
-      opacity: 0.82;
-      display: block;
-      margin-top: 2px;
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.88;
+      display: none;
+      white-space: nowrap;
+      border-left: 1px solid currentColor;
+      padding-left: 12px;
+      line-height: 1.2;
     }
+    @media (min-width: 640px) { .brand-sub { display: block; } }
     .nav {
       display: none;
       align-items: center;
@@ -380,6 +382,7 @@
     .mask-line {
       overflow: hidden;
       display: block;
+      padding: 3px 0;
     }
     .mask-line > span {
       display: block;
@@ -403,7 +406,7 @@
       font-size: 13.5px;
       font-weight: 400;
       color: var(--brass-light);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .hero-loc::before {
       content: '';
@@ -413,18 +416,18 @@
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(32px, 4.6vw, 54px);
+      font-size: clamp(28px, 4.1vw, 48px);
       font-weight: 600;
-      line-height: 1.22;
-      letter-spacing: -0.015em;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
       color: #FFFFFF;
     }
     .hero-sub {
-      margin: 18px 0 0;
+      margin: 16px 0 0;
       font-size: 15.5px;
-      color: rgba(246, 243, 236, 0.88);
-      max-width: 490px;
-      line-height: 1.75;
+      color: rgba(246, 243, 236, 0.9);
+      max-width: 520px;
+      line-height: 1.78;
     }
     .hero-cta-row {
       display: flex;
@@ -1160,7 +1163,7 @@
   <!-- Silky Opening Curtain -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-mark">
-      <span class="preloader-brand">GRANDVIEW</span>
+      <img src="images/logo.jpg" alt="GrandView Apartment" class="preloader-logo" />
       <div class="preloader-line"></div>
     </div>
   </div>
@@ -1168,21 +1171,20 @@
   <!-- Floating Glass Header -->
   <header class="header" id="header">
     <div class="header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-monogram">G</span>
-        <span class="brand-text">
-          <span class="brand-en">GRANDVIEW</span>
-          <span class="brand-th">แกรนด์วิว อพาร์ทเมนท์ · เหม่งจ๋าย</span>
+      <a href="#top" class="brand" aria-label="แกรนด์วิว อพาร์ทเมนท์ หน้าแรก">
+        <span class="brand-logo-wrap">
+          <img src="images/logo.jpg" alt="GrandView Apartment" class="brand-logo" />
         </span>
+        <span class="brand-sub">สี่แยกเหม่งจ๋าย · ถ.ประชาอุทิศ</span>
       </a>
 
       <nav class="nav" aria-label="เมนูหลัก">
-        <a href="#residences">ห้องพัก &amp; ราคา</a>
-        <a href="#utilities">เทียบค่าไฟ</a>
-        <a href="#location">ทำเล &amp; นัดชม</a>
+        <a href="#residences">ห้องพักและราคา</a>
+        <a href="#utilities">คำนวณค่าน้ำ–ไฟ</a>
+        <a href="#location">ทำเลและติดต่อ</a>
       </nav>
 
-      <a href="tel:+66942083087" class="nav-call">094-208-3087</a>
+      <a href="tel:+66942083087" class="nav-call">โทร 094-208-3087</a>
     </div>
   </header>
 
@@ -1206,24 +1208,24 @@
         <div class="hero-grid">
           <div>
             <span class="mask-line d-1">
-              <span class="hero-loc">798 ถ.ประชาอุทิศ · สี่แยกเหม่งจ๋าย</span>
+              <span class="hero-loc">แกรนด์วิว อพาร์ทเมนท์ · สี่แยกเหม่งจ๋าย</span>
             </span>
             <h1>
-              <span class="mask-line d-2"><span>ห้องใหญ่ 25 ตร.ม. วิวสวนโปร่ง</span></span>
-              <span class="mask-line d-3"><span>ค่าไฟ 4.88 บาท ไม่มีค่าส่วนกลาง</span></span>
+              <span class="mask-line d-2"><span>ห้องพักขนาดใหญ่ 25 ตร.ม. วิวสวนโปร่ง</span></span>
+              <span class="mask-line d-3"><span>คิดค่าไฟ–ค่าน้ำตามจริง ไม่มีค่าส่วนกลาง</span></span>
             </h1>
             <span class="mask-line d-4">
               <p class="hero-sub">
-                คิดค่าน้ำ–ไฟตามอัตราการไฟฟ้าและการประปาไม่บวกเพิ่ม อาคาร 8 ชั้นพร้อมลิฟท์ เดินไป 7-11 และ Makro ได้
+                อาคาร 8 ชั้นพร้อมลิฟท์ ทำเลใกล้แยกเหม่งจ๋าย เดินถึง 7-11 และ Makro คิดค่าไฟ 4.88 บาท และค่าน้ำ 15.56 บาทต่อหน่วย ตามอัตราการไฟฟ้าและการประปา ไม่บวกเพิ่ม
               </p>
             </span>
             <div class="hero-cta-row">
               <a href="#location" class="btn btn-light">
-                <span>นัดชมห้องจริง</span>
+                <span>โทรนัดชมห้องจริง</span>
                 <span class="btn-arrow">→</span>
               </a>
               <a href="#utilities" class="btn btn-glass">
-                <span>เทียบค่าไฟ 4.88 vs 8 บ.</span>
+                <span>คำนวณค่าไฟ–ค่าน้ำรายเดือน</span>
               </a>
             </div>
           </div>
@@ -1402,19 +1404,19 @@
     <div class="container">
       <div class="util-grid reveal">
         <div>
-          <div class="eyebrow">เปรียบเทียบค่าใช้จ่ายจริง</div>
-          <h2 class="sec-title">เทียบกับอพาร์ทเมนท์ที่คิดค่าไฟ 8 บาท/หน่วย</h2>
+          <div class="eyebrow">ความคุ้มค่าที่แตกต่าง</div>
+          <h2 class="sec-title">ทำไมอยู่ที่นี่ถึงประหยัดค่าไฟได้มากกว่า?</h2>
           <p class="sec-desc">
-            เลื่อนปรับปริมาณการใช้ไฟต่อเดือนเพื่อเห็นส่วนต่างจริง (รวมประมาณการค่าน้ำเฉลี่ย 6 หน่วย × 15.56 บาท)
+            อพาร์ทเมนท์ทั่วไปมักคิดค่าไฟหน่วยละ 7–8 บาท แต่ที่แกรนด์วิวคิดตามอัตราการไฟฟ้าเพียง 4.88 บาท/หน่วย ลองเลื่อนปรับจำนวนหน่วยไฟที่ใช้ต่อเดือนเพื่อดูยอดประหยัดจริง
           </p>
 
           <div class="u-tabs" id="u-tabs">
-            <button type="button" class="u-tab" data-rent="3500">ห้องเปล่า (3,500 บ.)</button>
-            <button type="button" class="u-tab active" data-rent="4800">แอร์ + เฟอร์ฯ (4,800 บ.)</button>
+            <button type="button" class="u-tab" data-rent="3500">ห้องเปล่า (3,500 บาท/ด.)</button>
+            <button type="button" class="u-tab active" data-rent="4800">ห้องแอร์ + เฟอร์ฯ (4,800 บาท/ด.)</button>
           </div>
 
           <div class="u-slider-head">
-            <label for="u-elec">ปริมาณใช้ไฟฟ้าต่อเดือน</label>
+            <label for="u-elec">ปริมาณการใช้ไฟฟ้าต่อเดือน</label>
             <span class="u-slider-val" id="u-elec-lbl">200<small>หน่วย</small></span>
           </div>
           <input id="u-elec" type="range" class="brass-range" min="50" max="400" step="10" value="200" />
@@ -1424,14 +1426,14 @@
           <div class="bar-group">
             <div>
               <div class="bar-head">
-                <span style="color:var(--ink-soft);">อพาร์ทเมนท์ทั่วไป (8 บาท/หน่วย)</span>
+                <span style="color:var(--ink-soft);">อพาร์ทเมนท์ทั่วไป (เรท 8 บาท/หน่วย)</span>
                 <strong class="tnum" id="b-other">1,600 บาท</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-other" style="width:100%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span style="color:var(--obsidian);font-weight:500;">แกรนด์วิว (4.88 บาท/หน่วย)</span>
+                <span style="color:var(--obsidian);font-weight:500;">แกรนด์วิว อพาร์ทเมนท์ (เรท 4.88 บาท/หน่วย)</span>
                 <strong class="tnum" style="color:var(--obsidian);" id="b-gv">976 บาท</strong>
               </div>
               <div class="bar-track"><div class="bar-fill bar-gv" id="b-gv-fill" style="width:61%;"></div></div>
@@ -1439,13 +1441,13 @@
           </div>
 
           <div class="ledger-row">
-            <span>รวมค่าเช่า + ค่าไฟ + ค่าน้ำ (6 หน่วย) ไม่มีค่าส่วนกลาง</span>
+            <span>ประมาณการจ่ายรวมต่อเดือน (ค่าเช่า + ค่าไฟ + ค่าน้ำ 6 หน่วย)</span>
             <strong id="b-total">5,869 บาท/ด.</strong>
           </div>
 
           <div class="save-banner">
             <div>
-              <div style="font-size:13px;color:var(--ink-soft);">ประหยัดค่าไฟได้</div>
+              <div style="font-size:13px;color:var(--ink-soft);">ประหยัดค่าไฟกว่าอพาร์ทเมนท์ทั่วไป</div>
               <div style="font-size:14.5px;font-weight:500;color:var(--obsidian);" id="b-year">หรือ 7,488 บาท/ปี</div>
             </div>
             <div class="save-big" id="b-save">624<small>บาท/เดือน</small></div>
@@ -1526,7 +1528,12 @@
   <!-- Minimal Footer -->
   <footer>
     <div class="container footer-inner">
-      <span><strong style="color:#FFFFFF;font-family:var(--font-brand);letter-spacing:0.18em;font-weight:500;">GRANDVIEW</strong> &nbsp;·&nbsp; แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย</span>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span style="background:#FAF5EB;padding:4px 10px;border-radius:2px;display:inline-flex;">
+          <img src="images/logo.jpg" alt="GrandView Apartment" style="height:30px;width:auto;mix-blend-mode:multiply;" />
+        </span>
+        <span>แกรนด์วิว อพาร์ทเมนท์ · 798 ถ.ประชาอุทิศ สี่แยกเหม่งจ๋าย กรุงเทพฯ</span>
+      </div>
       <span class="tnum" style="color:var(--brass-light);">
         <a href="tel:+66942083087">094-208-3087</a> · <a href="tel:+66859426149">085-942-6149</a>
       </span>
