@@ -1427,7 +1427,7 @@
               <span class="u-num-unit">หน่วย</span>
             </div>
           </div>
-          <input id="u-elec" type="range" class="brass-range" min="0" max="500" step="10" value="200" aria-label="เลื่อนจำนวนหน่วยไฟ" />
+          <input id="u-elec" type="range" class="brass-range" min="0" max="500" step="any" value="200" aria-label="เลื่อนจำนวนหน่วยไฟ" />
 
           <div class="u-slider-head">
             <label for="u-water-num">ปริมาณการใช้น้ำประปาต่อเดือน</label>
@@ -1436,7 +1436,7 @@
               <span class="u-num-unit">หน่วย</span>
             </div>
           </div>
-          <input id="u-water" type="range" class="brass-range" min="0" max="30" step="1" value="6" aria-label="เลื่อนจำนวนหน่วยน้ำ" />
+          <input id="u-water" type="range" class="brass-range" min="0" max="30" step="any" value="6" aria-label="เลื่อนจำนวนหน่วยน้ำ" />
         </div>
 
         <div class="ledger">
@@ -1851,19 +1851,40 @@
         document.getElementById('b-year').textContent = 'หรือ ' + saveYr.toLocaleString('th-TH') + ' บาท/ปี';
       }
 
-      eSlider.addEventListener('input', () => { eInput.value = eSlider.value; updateCalc(); });
+      function paintSlider(slider) {
+        const min = Number(slider.min) || 0;
+        const max = Number(slider.max) || 100;
+        const val = Math.max(min, Math.min(max, Number(slider.value) || 0));
+        const pct = ((val - min) / (max - min)) * 100;
+        slider.style.background = 'linear-gradient(90deg, var(--brass-light) 0%, var(--brass-light) ' + pct + '%, rgba(255,255,255,0.22) ' + pct + '%, rgba(255,255,255,0.22) 100%)';
+      }
+
+      eSlider.addEventListener('input', () => {
+        eInput.value = Math.round(Number(eSlider.value));
+        paintSlider(eSlider);
+        updateCalc();
+      });
       eInput.addEventListener('input', () => {
         const v = Math.max(0, Number(eInput.value) || 0);
         eSlider.value = Math.min(Number(eSlider.max), v);
+        paintSlider(eSlider);
         updateCalc();
       });
 
-      wSlider.addEventListener('input', () => { wInput.value = wSlider.value; updateCalc(); });
+      wSlider.addEventListener('input', () => {
+        wInput.value = Math.round(Number(wSlider.value));
+        paintSlider(wSlider);
+        updateCalc();
+      });
       wInput.addEventListener('input', () => {
         const v = Math.max(0, Number(wInput.value) || 0);
         wSlider.value = Math.min(Number(wSlider.max), v);
+        paintSlider(wSlider);
         updateCalc();
       });
+
+      paintSlider(eSlider);
+      paintSlider(wSlider);
 
       document.querySelectorAll('#u-tabs .u-tab').forEach((btn) => {
         if (btn.dataset.rentType === 'empty') {
