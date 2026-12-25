@@ -1594,7 +1594,7 @@
                 <span style="color:var(--ink-soft);">อพาร์ทเมนท์ทั่วไป (เรท <span id="lbl-other-rate">8</span> บาท/หน่วย)</span>
                 <strong class="tnum" id="b-other">1,600 บาท</strong>
               </div>
-              <div class="bar-track"><div class="bar-fill bar-other" style="width:100%;"></div></div>
+              <div class="bar-track"><div class="bar-fill bar-other" id="b-other-fill" style="width:40%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
@@ -2060,9 +2060,11 @@
         const saveYr = saveMo * 12;
         const total  = rent + gvE + water;
 
+        const maxScale = Math.max(Number(eSlider.max) * CFG.otherElecRate, otherE, 1);
         document.getElementById('b-other').textContent = otherE.toLocaleString('th-TH') + ' บาท';
         document.getElementById('b-gv').textContent = gvE.toLocaleString('th-TH') + ' บาท';
-        document.getElementById('b-gv-fill').style.width = otherE > 0 ? Math.min(100, Math.round((gvE / otherE) * 100)) + '%' : '0%';
+        document.getElementById('b-other-fill').style.width = Math.min(100, (otherE / maxScale) * 100).toFixed(1) + '%';
+        document.getElementById('b-gv-fill').style.width = Math.min(100, (gvE / maxScale) * 100).toFixed(1) + '%';
         document.getElementById('lbl-water-units').textContent = wU.toLocaleString('th-TH');
         document.getElementById('b-water').textContent = water.toLocaleString('th-TH') + ' บาท';
         document.getElementById('b-total').textContent = total.toLocaleString('th-TH') + ' บาท/ด.';
