@@ -196,21 +196,19 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 80;
-      height: 76px;
+      height: 74px;
       display: flex;
       align-items: center;
-      color: #FFFFFF;
-      background: linear-gradient(to bottom, rgba(17, 24, 20, 0.58), rgba(17, 24, 20, 0));
-      transition: background 0.4s var(--ease-silk), color 0.4s var(--ease-silk), height 0.4s var(--ease-silk), border-color 0.4s ease;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--obsidian);
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: height 0.35s var(--ease-silk), box-shadow 0.35s ease;
+      border-bottom: 1px solid var(--rule);
     }
     .header.scrolled {
       height: 66px;
-      background: rgba(246, 243, 236, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--obsidian);
-      border-bottom-color: var(--rule);
+      box-shadow: 0 10px 30px -20px rgba(17, 24, 20, 0.18);
     }
     .header-inner {
       width: 100%;
@@ -227,36 +225,17 @@
       align-items: center;
       gap: 14px;
     }
-    .brand-logo-stack {
-      position: relative;
-      height: 46px;
-      display: inline-flex;
-      align-items: center;
-    }
     .brand-logo {
       height: 46px;
       width: auto;
       display: block;
-      transition: opacity 0.35s ease;
     }
-    .brand-logo-light {
-      opacity: 1;
-      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
-    }
-    .brand-logo-dark {
-      position: absolute;
-      left: 0;
-      top: 0;
-      opacity: 0;
-    }
-    .header.scrolled .brand-logo-light { opacity: 0; }
-    .header.scrolled .brand-logo-dark { opacity: 1; }
     .brand-sub {
       font-size: 12px;
-      opacity: 0.88;
+      color: var(--ink-soft);
       display: none;
       white-space: nowrap;
-      border-left: 1px solid currentColor;
+      border-left: 1px solid var(--rule-strong);
       padding-left: 14px;
       line-height: 1.25;
     }
@@ -1084,11 +1063,11 @@
 
     /* Footer */
     footer {
-      background: var(--obsidian);
-      color: rgba(246, 243, 236, 0.7);
+      background: var(--alabaster);
+      color: var(--ink-soft);
       padding: 36px 0 88px;
       font-size: 13px;
-      border-top: 1px solid var(--rule-light);
+      border-top: 1px solid var(--rule-strong);
     }
     @media (min-width: 820px) { footer { padding-bottom: 36px; } }
     .footer-inner {
@@ -1177,10 +1156,7 @@
   <header class="header" id="header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="แกรนด์วิว อพาร์ทเมนท์ หน้าแรก">
-        <span class="brand-logo-stack">
-          <img src="images/logo-light.png" alt="GrandView Apartment" class="brand-logo brand-logo-light" />
-          <img src="images/logo.png" alt="" aria-hidden="true" class="brand-logo brand-logo-dark" />
-        </span>
+        <img src="images/logo.png" alt="GrandView Apartment" class="brand-logo" />
         <span class="brand-sub">สี่แยกเหม่งจ๋าย · ถ.ประชาอุทิศ</span>
       </a>
 
@@ -1535,10 +1511,10 @@
   <footer>
     <div class="container footer-inner">
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <img src="images/logo-light.png" alt="GrandView Apartment" style="height:40px;width:auto;display:block;" />
+        <img src="images/logo.png" alt="GrandView Apartment" style="height:44px;width:auto;display:block;" />
         <span>แกรนด์วิว อพาร์ทเมนท์ · 798 ถ.ประชาอุทิศ สี่แยกเหม่งจ๋าย กรุงเทพฯ</span>
       </div>
-      <span class="tnum" style="color:var(--brass-light);">
+      <span class="tnum" style="color:var(--obsidian);font-weight:500;">
         <a href="tel:+66942083087">094-208-3087</a> · <a href="tel:+66859426149">085-942-6149</a>
       </span>
     </div>
