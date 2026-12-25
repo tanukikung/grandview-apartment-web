@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>แกรนด์วิว อพาร์ทเมนท์ | สี่แยกเหม่งจ๋าย</title>
-  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <meta name="description" content="แกรนด์วิว อพาร์ทเมนท์ สี่แยกเหม่งจ๋าย ถ.ประชาอุทิศ ห้วยขวาง ห้องใหญ่ 25 ตร.ม. เริ่มต้น 3,500 บาท/เดือน ค่าไฟ 4.88 บ. ค่าน้ำ 15.56 บ. ไม่มีค่าส่วนกลาง โทร 094-208-3087, 085-942-6149" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,7 +78,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: #FAF5EB;
+      background: var(--alabaster);
       display: grid;
       place-items: center;
       pointer-events: none;
@@ -93,10 +93,9 @@
       padding: 24px;
     }
     .preloader-logo {
-      width: min(260px, 68vw);
+      width: min(250px, 64vw);
       height: auto;
       margin: 0 auto;
-      mix-blend-mode: multiply;
       animation: preFade 0.65s var(--ease-out) both;
     }
     .preloader-line {
@@ -226,36 +225,42 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand-logo-wrap {
-      background: rgba(250, 245, 235, 0.96);
-      padding: 4px 12px;
-      border-radius: 2px;
+    .brand-logo-stack {
+      position: relative;
+      height: 46px;
       display: inline-flex;
       align-items: center;
-      transition: background 0.35s ease, padding 0.35s ease;
-    }
-    .header.scrolled .brand-logo-wrap {
-      background: transparent;
-      padding: 0;
     }
     .brand-logo {
-      height: 40px;
+      height: 46px;
       width: auto;
       display: block;
-      mix-blend-mode: multiply;
+      transition: opacity 0.35s ease;
     }
+    .brand-logo-light {
+      opacity: 1;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+    }
+    .brand-logo-dark {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+    }
+    .header.scrolled .brand-logo-light { opacity: 0; }
+    .header.scrolled .brand-logo-dark { opacity: 1; }
     .brand-sub {
       font-size: 12px;
       opacity: 0.88;
       display: none;
       white-space: nowrap;
       border-left: 1px solid currentColor;
-      padding-left: 12px;
-      line-height: 1.2;
+      padding-left: 14px;
+      line-height: 1.25;
     }
-    @media (min-width: 640px) { .brand-sub { display: block; } }
+    @media (min-width: 680px) { .brand-sub { display: block; } }
     .nav {
       display: none;
       align-items: center;
@@ -1163,7 +1168,7 @@
   <!-- Silky Opening Curtain -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-mark">
-      <img src="images/logo.jpg" alt="GrandView Apartment" class="preloader-logo" />
+      <img src="images/logo.png" alt="GrandView Apartment" class="preloader-logo" />
       <div class="preloader-line"></div>
     </div>
   </div>
@@ -1172,8 +1177,9 @@
   <header class="header" id="header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="แกรนด์วิว อพาร์ทเมนท์ หน้าแรก">
-        <span class="brand-logo-wrap">
-          <img src="images/logo.jpg" alt="GrandView Apartment" class="brand-logo" />
+        <span class="brand-logo-stack">
+          <img src="images/logo-light.png" alt="GrandView Apartment" class="brand-logo brand-logo-light" />
+          <img src="images/logo.png" alt="" aria-hidden="true" class="brand-logo brand-logo-dark" />
         </span>
         <span class="brand-sub">สี่แยกเหม่งจ๋าย · ถ.ประชาอุทิศ</span>
       </a>
@@ -1528,10 +1534,8 @@
   <!-- Minimal Footer -->
   <footer>
     <div class="container footer-inner">
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <span style="background:#FAF5EB;padding:4px 10px;border-radius:2px;display:inline-flex;">
-          <img src="images/logo.jpg" alt="GrandView Apartment" style="height:30px;width:auto;mix-blend-mode:multiply;" />
-        </span>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <img src="images/logo-light.png" alt="GrandView Apartment" style="height:40px;width:auto;display:block;" />
         <span>แกรนด์วิว อพาร์ทเมนท์ · 798 ถ.ประชาอุทิศ สี่แยกเหม่งจ๋าย กรุงเทพฯ</span>
       </div>
       <span class="tnum" style="color:var(--brass-light);">
